@@ -1,0 +1,41 @@
+# Modelo de validacao para o simulador DES de redes de filas.
+# Capacidades consideram clientes em atendimento + espera.
+
+simulation:
+  random_limit: 100000
+  seed: 1
+
+queues:
+  fila_1:
+    servers: 1
+    capacity: infinite
+    arrival: [2.0, 4.0]
+    first_arrival: 2.0
+    service: [1.0, 2.0]
+    routing:
+      - target: fila_2
+        probability: 0.80
+      - target: fila_3
+        probability: 0.20
+
+  fila_2:
+    servers: 2
+    capacity: 5
+    service: [4.0, 6.0]
+    routing:
+      - target: exit
+        probability: 0.20
+      - target: fila_1
+        probability: 0.30
+      - target: fila_3
+        probability: 0.50
+
+  fila_3:
+    servers: 2
+    capacity: 10
+    service: [5.0, 15.0]
+    routing:
+      - target: exit
+        probability: 0.30
+      - target: fila_2
+        probability: 0.70
